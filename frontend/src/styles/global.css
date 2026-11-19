@@ -1,0 +1,14 @@
+@import './reset.css';
+@import './variables.css';
+.container { width: min(calc(100% - 40px), var(--container)); margin-inline: auto; }
+.eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+.display { font-family: var(--display); text-transform: uppercase; letter-spacing: -.035em; line-height: .87; }
+.button { min-height: 52px; display:inline-flex; align-items:center; justify-content:center; gap:10px; border:1px solid var(--pitch); padding:14px 22px; font-size:13px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; transition:.25s ease; }
+.button:hover { transform: translateY(-3px); }
+.button--lime { background:var(--lime); border-color:var(--lime); color:var(--pitch); }
+.button--outline-light { color:white; border-color:white; }
+.section { padding: clamp(72px,9vw,130px) 0; }
+.section-dark { background:var(--pitch); color:white; }
+.grid-overlay { position:absolute; inset:0; background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px); background-size:40px 40px; pointer-events:none; }
+@media (max-width:700px){ .container{width:min(calc(100% - 32px),var(--container));} .button{min-height:48px;} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition-duration:.01ms!important} }

@@ -1,0 +1,11 @@
+:root {
+  --pitch: #151819;
+  --lime: #c9fa45;
+  --warm: #f4f3ed;
+  --orange: #ff5b35;
+  --gray: #898f8c;
+  --display: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+  --container: 1280px;
+  --gap: clamp(20px, 4vw, 64px);
+}

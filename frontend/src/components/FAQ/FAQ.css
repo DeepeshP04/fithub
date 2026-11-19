@@ -1,0 +1,37 @@
+.faq-list {
+  border-top: 1px solid rgba(21, 24, 25, 0.18);
+}
+.faq-item {
+  border-bottom: 1px solid rgba(21, 24, 25, 0.18);
+}
+.faq-item button {
+  width: 100%;
+  min-height: 92px;
+  border: 0;
+  background: none;
+  display: grid;
+  grid-template-columns: 70px 1fr 30px;
+  align-items: center;
+  text-align: left;
+}
+.faq-item button span {
+  font-size: 11px;
+  color: var(--gray);
+}
+.faq-item button strong {
+  font-family: var(--display);
+  font-size: 28px;
+  text-transform: uppercase;
+}
+.faq-item button svg {
+  transition: 0.25s;
+}
+.faq-item.is-open button svg {
+  transform: rotate(45deg);
+}
+.faq-item p {
+  max-width: 680px;
+  margin: -10px 0 30px 70px;
+  color: #555b57;
+  line-height: 1.7;
+}
