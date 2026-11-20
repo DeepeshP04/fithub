@@ -19,7 +19,7 @@ import { asyncHandler, HttpError } from './utils/errors.js';
 const app = express();
 const currentDirectory = path.dirname(fileURLToPath(import.meta.url));
 const uploadsDirectory = path.resolve(process.env.UPLOADS_DIR || path.join(currentDirectory, '..', 'uploads'));
-const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://localhost:5174')
+const allowedOrigins = (process.env.FRONTEND_ORIGIN || 'http://localhost:5173,http://localhost:5174' || 'https://fithub-38hr.onrender.com')
   .split(',').map((origin) => origin.trim()).filter(Boolean);
 
 app.disable('x-powered-by');
