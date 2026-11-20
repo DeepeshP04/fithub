@@ -13,4 +13,5 @@ export const pool = mysql.createPool({
   queueLimit: 0,
   timezone: 'Z',
   charset: 'utf8mb4',
+  ssl: { minVersion: 'TLSv1.2' } // required by TiDB (remote mysql host)
 });
