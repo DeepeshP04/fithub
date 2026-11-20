@@ -1,2 +1,23 @@
-.admin-shell{min-height:100vh;background:#f3f5f2;color:#25302a;font-family:Inter,"Segoe UI",Arial,sans-serif}.admin-main{min-height:100vh;margin-left:254px}.admin-content{padding:28px 30px 50px;max-width:1600px;margin:0 auto}
-@media(max-width:850px){.admin-main{margin-left:0}.admin-content{padding:20px 16px 40px}}
+.admin-shell {
+  min-height: 100vh;
+  background: #f3f5f2;
+  color: #25302a;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.admin-main {
+  min-height: 100vh;
+  margin-left: 254px;
+}
+.admin-content {
+  padding: 28px 30px 50px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+@media (max-width: 850px) {
+  .admin-main {
+    margin-left: 0;
+  }
+  .admin-content {
+    padding: 20px 16px 40px;
+  }
+}

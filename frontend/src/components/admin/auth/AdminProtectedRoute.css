@@ -1,1 +1,17 @@
-.admin-auth-state{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#f3f5f2;color:#25302a;font:600 14px/1.5 Inter,"Segoe UI",sans-serif}.admin-auth-state strong{font-size:22px}
+.admin-auth-state {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #f3f5f2;
+  color: #25302a;
+  font:
+    600 14px/1.5 Inter,
+    "Segoe UI",
+    sans-serif;
+}
+.admin-auth-state strong {
+  font-size: 22px;
+}

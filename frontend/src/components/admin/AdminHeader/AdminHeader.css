@@ -1,2 +1,92 @@
-.admin-header{height:80px;background:#fff;border-bottom:1px solid #e6e9e5;padding:0 30px;display:flex;align-items:center;gap:16px}.admin-header>div:first-of-type small{font-size:9px;letter-spacing:.12em;color:#818a83;font-weight:800}.admin-header h1{margin:4px 0 0;font-size:20px;letter-spacing:-.02em;color:#1b231d}.admin-header__menu{display:none;border:0;background:none;color:#29332b}.admin-header__account{margin-left:auto;position:relative}.admin-header__account>button{display:flex;align-items:center;gap:10px;border:0;background:none;text-align:left}.admin-header__account strong,.admin-header__account small{display:block}.admin-header__account strong{font-size:11px}.admin-header__account small{font-size:10px;color:#78817a;margin-top:3px}.admin-account-menu{position:absolute;right:0;top:50px;width:190px;background:white;border:1px solid #e2e6e1;box-shadow:0 12px 30px #1c271c20;padding:5px;z-index:20}.admin-account-menu a,.admin-account-menu button{width:100%;display:flex;align-items:center;gap:9px;padding:11px;border:0;background:none;text-align:left;font-size:11px;color:#333d36}.admin-account-menu a:hover,.admin-account-menu button:hover{background:#f1f5ee}
-@media(max-width:850px){.admin-header{height:68px;padding:0 18px}.admin-header__menu{display:grid;place-items:center}.admin-header__account>button>span:nth-child(2){display:none}}
+.admin-header {
+  height: 80px;
+  background: #fff;
+  border-bottom: 1px solid #e6e9e5;
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.admin-header > div:first-of-type small {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: #818a83;
+  font-weight: 800;
+}
+.admin-header h1 {
+  margin: 4px 0 0;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+  color: #1b231d;
+}
+.admin-header__menu {
+  display: none;
+  border: 0;
+  background: none;
+  color: #29332b;
+}
+.admin-header__account {
+  margin-left: auto;
+  position: relative;
+}
+.admin-header__account > button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: none;
+  text-align: left;
+}
+.admin-header__account strong,
+.admin-header__account small {
+  display: block;
+}
+.admin-header__account strong {
+  font-size: 11px;
+}
+.admin-header__account small {
+  font-size: 10px;
+  color: #78817a;
+  margin-top: 3px;
+}
+.admin-account-menu {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  width: 190px;
+  background: white;
+  border: 1px solid #e2e6e1;
+  box-shadow: 0 12px 30px #1c271c20;
+  padding: 5px;
+  z-index: 20;
+}
+.admin-account-menu a,
+.admin-account-menu button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-size: 11px;
+  color: #333d36;
+}
+.admin-account-menu a:hover,
+.admin-account-menu button:hover {
+  background: #f1f5ee;
+}
+@media (max-width: 850px) {
+  .admin-header {
+    height: 68px;
+    padding: 0 18px;
+  }
+  .admin-header__menu {
+    display: grid;
+    place-items: center;
+  }
+  .admin-header__account > button > span:nth-child(2) {
+    display: none;
+  }
+}

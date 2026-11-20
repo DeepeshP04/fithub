@@ -1,1 +1,125 @@
-.plans__head{display:flex;justify-content:space-between;align-items:end}.plans__head h2{font-size:clamp(70px,9vw,120px);margin:18px 0}.plans__head p{max-width:330px}.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.plan-grid article{border:1px solid rgba(21,24,25,.18);padding:32px;min-height:540px}.plan-grid article.featured{background:var(--lime);transform:translateY(-16px)}.plan-grid article>span{font-size:10px;font-weight:900;letter-spacing:.12em}.plan-grid h3{font-family:var(--display);font-size:52px;text-transform:uppercase;margin:50px 0 10px}.plan-grid strong{font-family:var(--display);font-size:36px}.plan-grid ul{min-height:170px;list-style:none;padding:20px 0}.plan-grid li{border-bottom:1px solid rgba(21,24,25,.12);padding:10px 0;font-size:13px}.plan-grid li:before{content:'✓';margin-right:10px}.plan-compare{padding:40px 0}.compare-toggle{width:100%;height:80px;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:none;color:white;display:flex;justify-content:space-between;align-items:center;font-family:var(--display);font-size:34px;text-transform:uppercase}.compare-table{overflow-x:auto}.compare-table table{width:100%;border-collapse:collapse}.compare-table th,.compare-table td{padding:18px;border:1px solid rgba(255,255,255,.15);text-align:center}.membership-faq h2{font-size:clamp(70px,9vw,120px);margin:18px 0 40px}.simple-faq details{border-top:1px solid rgba(21,24,25,.18)}.simple-faq details:last-child{border-bottom:1px solid rgba(21,24,25,.18)}.simple-faq summary{padding:24px 0;font-family:var(--display);font-size:30px;text-transform:uppercase}.simple-faq p{max-width:700px}@media(max-width:700px){.plans__head{display:block}.plan-grid{grid-template-columns:1fr}.plan-grid article.featured{transform:none}.plans__head h2,.membership-faq h2{font-size:58px}.plan-grid article{min-height:500px}.compare-table table{min-width:600px}}
+.plans__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+}
+.plans__head h2 {
+  font-size: clamp(70px, 9vw, 120px);
+  margin: 18px 0;
+}
+.plans__head p {
+  max-width: 330px;
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.plan-grid article {
+  border: 1px solid rgba(21, 24, 25, 0.18);
+  padding: 32px;
+  min-height: 540px;
+}
+.plan-grid article.featured {
+  background: var(--lime);
+  transform: translateY(-16px);
+}
+.plan-grid article > span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+.plan-grid h3 {
+  font-family: var(--display);
+  font-size: 52px;
+  text-transform: uppercase;
+  margin: 50px 0 10px;
+}
+.plan-grid strong {
+  font-family: var(--display);
+  font-size: 36px;
+}
+.plan-grid ul {
+  min-height: 170px;
+  list-style: none;
+  padding: 20px 0;
+}
+.plan-grid li {
+  border-bottom: 1px solid rgba(21, 24, 25, 0.12);
+  padding: 10px 0;
+  font-size: 13px;
+}
+.plan-grid li:before {
+  content: "✓";
+  margin-right: 10px;
+}
+.plan-compare {
+  padding: 40px 0;
+}
+.compare-toggle {
+  width: 100%;
+  height: 80px;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  background: none;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--display);
+  font-size: 34px;
+  text-transform: uppercase;
+}
+.compare-table {
+  overflow-x: auto;
+}
+.compare-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.compare-table th,
+.compare-table td {
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  text-align: center;
+}
+.membership-faq h2 {
+  font-size: clamp(70px, 9vw, 120px);
+  margin: 18px 0 40px;
+}
+.simple-faq details {
+  border-top: 1px solid rgba(21, 24, 25, 0.18);
+}
+.simple-faq details:last-child {
+  border-bottom: 1px solid rgba(21, 24, 25, 0.18);
+}
+.simple-faq summary {
+  padding: 24px 0;
+  font-family: var(--display);
+  font-size: 30px;
+  text-transform: uppercase;
+}
+.simple-faq p {
+  max-width: 700px;
+}
+@media (max-width: 700px) {
+  .plans__head {
+    display: block;
+  }
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+  .plan-grid article.featured {
+    transform: none;
+  }
+  .plans__head h2,
+  .membership-faq h2 {
+    font-size: 58px;
+  }
+  .plan-grid article {
+    min-height: 500px;
+  }
+  .compare-table table {
+    min-width: 600px;
+  }
+}
