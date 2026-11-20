@@ -14,6 +14,7 @@ const connection = await mysql.createConnection({
   database:process.env.MYSQL_DATABASE || 'fithub',
   multipleStatements:true,
   timezone:'Z',
+  ssl: { minVersion: 'TLSv1.2' } // required by TiDB (remote mysql host)
 });
 
 try {
