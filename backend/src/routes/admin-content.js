@@ -38,7 +38,7 @@ router.get('/:resource', asyncHandler(async (req, res, next) => {
   const where = clauses.length ? `WHERE ${clauses.join(' AND ')}` : '';
   const sort = entity.fields.some((item) => item.name === 'display_order') ? 'display_order' : entity.fields.some((item) => item.name === 'submitted_at') ? 'submitted_at' : 'created_at';
   const direction = sort === 'submitted_at' || sort === 'created_at' ? 'DESC' : 'ASC';
-  const [rows] = await pool.execute(
+  const [rows] = await pool.query(
     `SELECT * FROM \`${entity.table}\` ${where} ORDER BY \`${sort}\` ${direction} LIMIT ? OFFSET ?`,
     [...parameters, limit, offset]
   );
