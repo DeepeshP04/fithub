@@ -18,9 +18,9 @@ export default function PageHero({
         <h1 className="display">{title}</h1>
         {text && <p>{text}</p>}
         {cta && (
-          <Link className="button button--lime" to={cta.to}>
-            {cta.label}
-          </Link>
+          cta.href && /^https?:\/\//i.test(cta.href)
+            ? <a className="button button--lime" href={cta.href} target="_blank" rel="noreferrer">{cta.label}</a>
+            : <Link className="button button--lime" to={cta.to}>{cta.label}</Link>
         )}
       </div>
     </section>

@@ -2,7 +2,9 @@ import { useParams, Link } from 'react-router-dom';
 import PageHero from '../../components/PageHero/PageHero';
 import CTASection from '../../components/CTA/CTASection';
 import FAQAccordion from '../../components/FAQ/FAQAccordion';
-import { images, services } from '../../data/content';
+import PublicContentStatus from '../../components/PublicContentStatus/PublicContentStatus';
+import usePublicCollection from '../../hooks/usePublicCollection';
+import { images } from '../../data/content';
 import './InnerPage.css';
 
 const copy={
@@ -18,12 +20,27 @@ const copy={
  'nutrition':{title:'Sports Nutrition',tag:'FUEL YOUR NEXT MOVE',text:'Practical nutrition support for training, recovery and everyday wellbeing—built around your needs, preferences and routine.',image:images.community,intro:'Consult with a nutrition professional to explore eating patterns, fuelling strategies and realistic habits that support your activity and personal goals.',benefits:['Individual consultation','Training-day fuelling','Recovery nutrition','Everyday habit support','Hydration guidance','Progress check-ins'],cta:'Enquire about nutrition',faqs:[['Is nutrition advice personalised?','A consultation considers your goals, preferences, routine and relevant health needs. Any advice should be appropriate to your individual circumstances.'],['Do you provide meal plans?','The format depends on your consultation and professional scope. The focus is practical, sustainable guidance—not one-size-fits-all promises.'],['Can I discuss a medical condition?','Please mention it when enquiring. You may need advice from a registered dietitian or your existing healthcare professional.']]}
 };
 export default function InnerPage(){
- const {slug}=useParams();const data=copy[slug];
+ const {slug}=useParams();const {items:services,loading,error}=usePublicCollection('services');
+ const record=services.find(item=>item.slug===slug);const fallback=copy[slug];
+ const listValue=(value)=>{if(Array.isArray(value))return value;if(typeof value==='string'){try{const parsed=JSON.parse(value);return Array.isArray(parsed)?parsed:[]}catch{return []}}return []};
+ const data=record?{
+  title:record.name,
+  tag:fallback?.tag||'AT FITHUB',
+  text:record.short_description||fallback?.text||'Explore this FITHUB service.',
+  image:record.cover_image||fallback?.image||images.community,
+  intro:record.full_description||fallback?.intro||record.short_description,
+  benefits:listValue(record.features).length?listValue(record.features):listValue(record.benefits),
+  cta:record.cta_label||fallback?.cta,
+  ctaDestination:record.cta_destination,
+  faqs:fallback?.faqs,
+ }:null;
  const faqs=data?.faqs||[{q:'What is included?',a:'Each demo service includes appropriate facilities, guidance and support tailored to the activity.'},{q:'Do I need experience?',a:'No. FITHUB is designed for first-timers and experienced movers alike. The team will help you begin at the right level.'},{q:'How do I enquire?',a:'Use the contact or membership enquiry options to start a conversation with the FITHUB team.'}];
+ if(loading||error)return <section className="section container"><PublicContentStatus loading={loading} error={error}/></section>;
  if(!data)return <PageHero title="Service not found." text="Explore our available FITHUB services." image={images.community} cta={{label:'Explore services',to:'/services'}}/>;
- return <><PageHero title={data.title} text={data.text} image={data.image} label={data.tag} cta={{label:data.cta||'Explore memberships',to:data.cta?'/contact':'/membership'}}/>
+ const serviceCtaDestination=typeof data.ctaDestination==='string'&&/^https?:\/\//i.test(data.ctaDestination)?data.ctaDestination:(data.cta?'/contact':'/membership');
+ return <><PageHero title={data.title} text={data.text} image={data.image} label={data.tag} cta={{label:data.cta||'Explore memberships',...(serviceCtaDestination.startsWith('http')?{href:serviceCtaDestination}:{to:serviceCtaDestination})}}/>
  <section className="inner-intro section"><div className="container inner-intro__grid"><div><span className="eyebrow">{slug==='physiotherapy'||slug==='rehab-recovery'?'CARE THAT MOVES WITH YOU':slug==='nutrition'?'NUTRITION, MADE PERSONAL':'AT FITHUB'}</span><h2 className="display">{slug==='physiotherapy'?'Understand your movement.':slug==='rehab-recovery'?'A clear path back.':slug==='nutrition'?'Fuel for real life.':'More than an activity.'}</h2></div><p>{data.intro}</p></div></section>
  <section className="inner-benefits section-dark"><div className="container"><span className="eyebrow">{slug==='physiotherapy'||slug==='rehab-recovery'?'OUR APPROACH':slug==='nutrition'?'SUPPORT THAT FITS YOUR LIFE':'WHAT’S INCLUDED'}</span><div className="benefit-grid">{data.benefits.map((x,i)=><article key={x}><span>0{i+1}</span><h3>{x}</h3></article>)}</div>{(slug==='physiotherapy'||slug==='rehab-recovery'||slug==='nutrition')&&<p className="care-note">FITHUB is a fictional demo. Services, provider credentials and clinical scope must be confirmed before real-world use. This page is not medical advice.</p>}</div></section>
- <section className="inner-related section"><div className="container"><div className="inner-related__head"><span className="eyebrow">KEEP EXPLORING</span><h2 className="display">Related ways<br/>to move.</h2></div><div className="inner-related__grid">{services.filter(x=>x.slug!==slug).slice(0,3).map(x=><Link to={`/services/${x.slug}`} key={x.slug}><img src={x.image} alt=""/><h3>{x.title}</h3><span>Explore →</span></Link>)}</div></div></section>
+ <section className="inner-related section"><div className="container"><div className="inner-related__head"><span className="eyebrow">KEEP EXPLORING</span><h2 className="display">Related ways<br/>to move.</h2></div><div className="inner-related__grid">{services.filter(x=>x.slug!==slug).slice(0,3).map(x=><Link to={`/services/${x.slug}`} key={x.id||x.slug}>{x.cover_image&&<img src={x.cover_image} alt=""/>}<h3>{x.name}</h3><span>Explore →</span></Link>)}</div></div></section>
  <section className="inner-faq section"><div className="container"><span className="eyebrow">GOOD TO KNOW</span><h2 className="display">Questions,<br/>answered.</h2><FAQAccordion items={faqs}/></div></section><CTASection title={slug==='physiotherapy'||slug==='rehab-recovery'?'Move forward with support.':slug==='nutrition'?'Build habits that work.':'Find your starting point.'}/></>
 }

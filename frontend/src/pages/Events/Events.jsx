@@ -2,13 +2,17 @@ import { useState } from 'react';
 import { X } from 'lucide-react';
 import PageHero from '../../components/PageHero/PageHero';
 import CTASection from '../../components/CTA/CTASection';
+import PublicContentStatus from '../../components/PublicContentStatus/PublicContentStatus';
+import usePublicCollection from '../../hooks/usePublicCollection';
 import {images} from '../../data/content';
 import './Events.css';
 export default function Events(){
- const events=[['18 Nov','Tournament','Saturday Slam',images.basketball,'Team basketball for recreational and competitive players.'],['22 Nov','Challenge','FITHUB Fit Challenge',images.training,'A team-based workout challenge built around shared effort.'],['29 Nov','Youth','Youth Open Day',images.kids,'Age-group games, skills and friendly community play.'],['06 Dec','Workshop','Move & Recover',images.yoga,'Mobility, breathing and recovery concepts for every body.']];
  const [active,setActive]=useState(null);
+ const {items:events,loading,error}=usePublicCollection('events');
+ const {items:gallery,loading:galleryLoading,error:galleryError}=usePublicCollection('gallery');
+ const formatDate=(date)=>date?new Date(date).toLocaleDateString('en-IN',{day:'2-digit',month:'short'}):'Date to be announced';
  return <><PageHero title={<>There’s always<br/>more on.</>} text="Tournaments, challenges, workshops and community days keep the week moving." image={images.basketball}/>
- <section className="events-list section"><div className="container"><span className="eyebrow">UPCOMING · DEMO CALENDAR</span><div className="events-grid">{events.map((e,i)=><button key={e[2]} onClick={()=>setActive(e)} className={i===0?'event-feature':''}><img src={e[3]} alt=""/><div><span>{e[0]} · {e[1]}</span><h2>{e[2]}</h2><p>{e[4]}</p><b>View details →</b></div></button>)}</div></div></section>
- {active&&<div className="event-modal" role="dialog" aria-modal="true"><button className="event-modal__close" onClick={()=>setActive(null)} aria-label="Close"><X/></button><img src={active[3]} alt=""/><div><span className="eyebrow">{active[0]} · {active[1]}</span><h2 className="display">{active[2]}</h2><p>{active[4]}</p><a className="button button--lime" href="/contact">Register interest</a></div></div>}
- <section className="past-gallery section-dark"><div className="container"><span className="eyebrow">PAST MOMENTS</span><div className="past-grid">{[images.community,images.football,images.kids,images.recreation].map((x,i)=><img src={x} alt={`Past FITHUB event ${i+1}`} key={x}/>)}</div></div></section><CTASection/></>
+ <section className="events-list section"><div className="container"><span className="eyebrow">UPCOMING EVENTS</span><PublicContentStatus loading={loading} error={error}/><div className="events-grid">{events.map((event,i)=><button key={event.id||event.slug} onClick={()=>setActive(event)} className={i===0?'event-feature':''}><img src={event.cover_image||images.community} alt=""/><div><span>{formatDate(event.start_date)} · {event.category}</span><h2>{event.title}</h2><p>{event.description}</p><b>View details →</b></div></button>)}</div></div></section>
+ {active&&<div className="event-modal" role="dialog" aria-modal="true"><button className="event-modal__close" onClick={()=>setActive(null)} aria-label="Close"><X/></button><img src={active.cover_image||images.community} alt=""/><div><span className="eyebrow">{formatDate(active.start_date)} · {active.category}</span><h2 className="display">{active.title}</h2><p>{active.description}</p>{active.location&&<p>{active.location}</p>}{active.registration_info&&<p>{active.registration_info}</p>}<a className="button button--lime" href={active.cta_destination||'/contact'}>{active.cta_label||'Register interest'}</a></div></div>}
+ <section className="past-gallery section-dark"><div className="container"><span className="eyebrow">PAST MOMENTS</span><PublicContentStatus loading={galleryLoading} error={galleryError}/><div className="past-grid">{gallery.slice(0,4).map((item,i)=><img src={item.image_url} alt={item.alt_text||item.title||`FITHUB event ${i+1}`} key={item.id||item.image_url}/>)}</div></div></section><CTASection/></>
 }
