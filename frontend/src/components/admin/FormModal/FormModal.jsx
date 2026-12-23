@@ -62,7 +62,7 @@ export default function FormModal({ title, fields, initial={}, onClose, onSave, 
           return <label key={field.name} className={field.type==='textarea'||field.type==='json'?'admin-field--wide':''}>
             <span>{field.label}{field.required&&<b> *</b>}</span>
             {field.type==='textarea'||field.type==='json'
-              ? <textarea rows={field.type==='json'?4:3} value={value} required={field.required} onChange={(e)=>setField(field.name,e.target.value)} placeholder={field.type==='json'?'Valid JSON, e.g. ["First","Second"]':''}/>
+              ? <textarea rows={field.type==='json'?4:3} value={value} required={field.required} maxLength={field.max} onChange={(e)=>setField(field.name,e.target.value)} placeholder={field.type==='json'?'Valid JSON, e.g. ["First","Second"]':''}/>
               : field.type==='select'
                 ? <select required={field.required} disabled={disabled} value={value||''} onChange={(e)=>setField(field.name,e.target.value)}>{(disabled?field.options.filter((option)=>option==='draft'):field.options).map((option)=><option value={option} key={option}>{option.replaceAll('_',' ')}</option>)}</select>
                 : field.type==='boolean'

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { pool } from '../config/db.js';
-import { getEntity, getEntityPermission } from '../config/entities.js';
+import { getEntity, getEntityPermission, getEntityReadFilter } from '../config/entities.js';
 import { requirePermission } from '../middleware/authenticate.js';
 import { asyncHandler, HttpError } from '../utils/errors.js';
 import { writeActivity } from '../utils/activity-log.js';
@@ -23,6 +23,11 @@ router.get('/:resource', asyncHandler(async (req, res, next) => {
   const offset = (page - 1) * limit;
   const clauses = [];
   const parameters = [];
+  const readFilter = getEntityReadFilter(entity,req.auth);
+  if (readFilter) {
+    clauses.push(`(${readFilter.where})`);
+    parameters.push(...readFilter.parameters);
+  }
   const search = String(req.query.q || '').trim().slice(0, 120);
   if (search) {
     clauses.push(`(${entity.search.map((column) => `\`${column}\` LIKE ?`).join(' OR ')})`);
@@ -52,7 +57,17 @@ router.get('/:resource/:id', asyncHandler(async (req, res, next) => {
   const permission = getEntityPermission(entity, 'view');
   if (!permission || !req.auth.permissions.has(permission)) throw new HttpError(403, 'You do not have permission to view this content.');
   const id = safeId(req.params.id);
-  const [rows] = await pool.execute(`SELECT * FROM \`${entity.table}\` WHERE id = ? LIMIT 1`, [id]);
+  const readFilter = getEntityReadFilter(entity,req.auth);
+  const clauses = ['id = ?'];
+  const parameters = [id];
+  if (readFilter) {
+    clauses.push(`(${readFilter.where})`);
+    parameters.push(...readFilter.parameters);
+  }
+  const [rows] = await pool.execute(
+    `SELECT * FROM \`${entity.table}\` WHERE ${clauses.join(' AND ')} LIMIT 1`,
+    parameters
+  );
   if (!rows.length) throw new HttpError(404, 'Record not found.');
   res.json(rows[0]);
 }));

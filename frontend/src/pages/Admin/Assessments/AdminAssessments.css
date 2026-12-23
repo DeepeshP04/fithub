@@ -1,0 +1,149 @@
+.admin-assessments-client-picker {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(240px, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.admin-assessments-client-picker__select {
+  display: grid;
+  gap: 7px;
+  color: var(--admin-muted, #767676);
+  font-size: 13px;
+}
+
+.admin-assessments-client-picker__select select {
+  min-height: 42px;
+  padding: 0 12px;
+  border: 1px solid var(--admin-border, #dedede);
+  border-radius: 8px;
+  background: var(--admin-surface, #fff);
+  color: inherit;
+}
+
+.admin-assessments-selected {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 18px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--admin-border, #dedede);
+  border-radius: 10px;
+  background: var(--admin-surface, #fff);
+}
+
+.admin-assessments-selected small {
+  color: var(--admin-muted, #767676);
+  letter-spacing: .08em;
+}
+
+.admin-assessments-selected h3 {
+  margin: 5px 0 0;
+  font-size: 16px;
+}
+
+.admin-assessments-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.admin-assessments-history {
+  display: grid;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.admin-assessment-card,
+.admin-assessments-empty {
+  padding: 18px;
+  border: 1px solid var(--admin-border, #dedede);
+  border-radius: 10px;
+  background: var(--admin-surface, #fff);
+}
+
+.admin-assessment-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--admin-border, #dedede);
+}
+
+.admin-assessment-card > header h3 {
+  margin: 6px 0 0;
+  font-size: 17px;
+}
+
+.admin-assessment-card > header > small {
+  color: var(--admin-muted, #767676);
+}
+
+.admin-assessment-card__type {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.admin-assessment-card__type--trainer {
+  color: #38765d;
+}
+
+.admin-assessment-card__type--physiotherapy {
+  color: #4a679b;
+}
+
+.admin-assessment-card dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 16px 0 0;
+}
+
+.admin-assessment-card dl > div {
+  min-width: 0;
+}
+
+.admin-assessment-card dt {
+  margin-bottom: 5px;
+  color: var(--admin-muted, #767676);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.admin-assessment-card dd {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.admin-assessments-empty {
+  display: grid;
+  gap: 5px;
+}
+
+.admin-assessments-empty span {
+  color: var(--admin-muted, #767676);
+}
+
+@media (max-width: 700px) {
+  .admin-assessments-client-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-assessments-selected {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .admin-assessments-actions {
+    justify-content: flex-start;
+  }
+
+  .admin-assessment-card dl {
+    grid-template-columns: 1fr;
+  }
+}

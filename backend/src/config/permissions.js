@@ -10,10 +10,21 @@ export const PERMISSIONS = [
   'faqs.view','faqs.create','faqs.edit','faqs.delete',
   'careers.view','careers.create','careers.edit','careers.delete',
   'enquiries.view','enquiries.update','enquiries.delete',
+  'staff.view','staff.create','staff.edit','staff.deactivate',
+  'clients.view','clients.create','clients.edit','clients.deactivate','clients.assign',
+  'assessments.view','assessments.create',
+  'exercises.view','exercises.create','exercises.edit','exercises.publish',
   'settings.view','settings.edit',
   'users.view','users.create','users.edit','users.delete','users.permissions',
   'logs.view',
 ];
+
+export const STAFF_ROLES = ['Manager','Trainer','Physiotherapist'];
+export const STAFF_ID_PREFIXES = {
+  Manager:'MGR',
+  Trainer:'TRN',
+  Physiotherapist:'PHY',
+};
 
 export const MANAGER_DEFAULT_PERMISSIONS = PERMISSIONS.filter((permission) =>
   !permission.startsWith('users.') &&

@@ -1,14 +1,26 @@
 import { pool } from '../config/db.js';
-import { PERMISSIONS, MANAGER_DEFAULT_PERMISSIONS } from '../config/permissions.js';
+import { PERMISSIONS, MANAGER_DEFAULT_PERMISSIONS, STAFF_ROLES } from '../config/permissions.js';
 
 export async function seedSystemData(connection = pool) {
-  await connection.execute(
-    "INSERT IGNORE INTO roles (name, description) VALUES ('Founder','Full access to FITHUB administration'), ('Manager','Operational content management access')"
-  );
+  const roleDescriptions = {
+    Founder:'Full access to FITHUB administration',
+    Manager:'Operational content management access',
+    Trainer:'Staff account for trainer workflows',
+    Physiotherapist:'Staff account for physiotherapy workflows',
+  };
+  for (const role of ['Founder', ...STAFF_ROLES]) {
+    await connection.execute(
+      'INSERT IGNORE INTO roles (name, description) VALUES (?, ?)',
+      [role,roleDescriptions[role]]
+    );
+  }
   for (const permission of PERMISSIONS) {
     await connection.execute('INSERT IGNORE INTO permissions (name) VALUES (?)', [permission]);
   }
-  const [roles] = await connection.execute('SELECT id, name FROM roles WHERE name IN (?, ?)', ['Founder','Manager']);
+  const [roles] = await connection.execute(
+    'SELECT id, name FROM roles WHERE name IN (?, ?, ?, ?)',
+    ['Founder','Manager','Trainer','Physiotherapist']
+  );
   const roleIds = Object.fromEntries(roles.map((role) => [role.name, role.id]));
   const [permissionRows] = await connection.execute('SELECT id, name FROM permissions');
   const permissionIds = Object.fromEntries(permissionRows.map((item) => [item.name, item.id]));
@@ -24,6 +36,18 @@ export async function seedSystemData(connection = pool) {
       'INSERT IGNORE INTO role_permissions (role_id, permission_id) VALUES (?, ?)',
       [roleIds.Manager, permissionIds[permission]]
     );
+  }
+  for (const role of ['Trainer','Physiotherapist']) {
+    await connection.execute(
+      'INSERT IGNORE INTO role_permissions (role_id, permission_id) VALUES (?, ?)',
+      [roleIds[role], permissionIds['clients.view']]
+    );
+    for (const permission of ['assessments.view','assessments.create','exercises.view']) {
+      await connection.execute(
+        'INSERT IGNORE INTO role_permissions (role_id, permission_id) VALUES (?, ?)',
+        [roleIds[role], permissionIds[permission]]
+      );
+    }
   }
 
   const categories = [

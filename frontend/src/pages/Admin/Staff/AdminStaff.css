@@ -1,0 +1,17 @@
+.admin-staff-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-staff-page .admin-toolbar {
+  flex-wrap: wrap;
+}
+
+.admin-staff-page .admin-search {
+  flex: 1 1 260px;
+}
+
+.admin-staff-page .admin-filter select {
+  min-width: 150px;
+}

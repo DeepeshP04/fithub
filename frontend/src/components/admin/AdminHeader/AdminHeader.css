@@ -7,11 +7,20 @@
   align-items: center;
   gap: 16px;
 }
-.admin-header > div:first-of-type small {
+.admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   font-size: 9px;
   letter-spacing: 0.12em;
   color: #818a83;
   font-weight: 800;
+}
+.admin-breadcrumb a {
+  color: inherit;
+}
+.admin-breadcrumb a:hover {
+  color: #435b45;
 }
 .admin-header h1 {
   margin: 4px 0 0;

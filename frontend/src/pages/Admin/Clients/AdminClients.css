@@ -1,0 +1,17 @@
+.admin-clients-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-clients-page .admin-toolbar {
+  flex-wrap: wrap;
+}
+
+.admin-clients-page .admin-search {
+  flex: 1 1 260px;
+}
+
+.admin-clients-page .admin-filter select {
+  min-width: 150px;
+}

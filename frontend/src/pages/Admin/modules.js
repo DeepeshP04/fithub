@@ -3,6 +3,28 @@ const status=()=>field('publication_status','Publication status','select',{requi
 const active=()=>field('is_active','Active','boolean');
 const order=()=>field('display_order','Display order','number');
 export const ADMIN_MODULES={
+  exercises:{
+    title:'Exercise Library',permission:'exercises',endpoint:'exercises',canCreate:true,
+    fields:[
+      field('name','Exercise name','text',{required:true,max:160}),
+      field('slug','Slug','slug',{required:true,max:180}),
+      field('body_part','Body part','text',{required:true,max:100}),
+      field('movement_pattern','Movement pattern','text',{required:true,max:100}),
+      field('training_objective','Training objective','text',{required:true,max:100}),
+      field('instructions','Exercise instructions','textarea',{required:true,max:5000}),
+      field('image_url','Demonstration image URL','url',{max:500}),
+      field('demo_video_url','Demonstration video URL','url',{max:500}),
+      order(),active(),status(),
+    ],
+    columns:[
+      {key:'name',label:'Exercise'},
+      {key:'body_part',label:'Body part'},
+      {key:'movement_pattern',label:'Movement'},
+      {key:'training_objective',label:'Objective'},
+      {key:'is_active',label:'Active',boolean:true},
+      {key:'publication_status',label:'Visibility',status:true},
+    ],
+  },
   services:{
     title:'Services',permission:'services',endpoint:'services',canCreate:true,
     fields:[

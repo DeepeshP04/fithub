@@ -4,6 +4,25 @@ const active = () => field('is_active','Active','boolean');
 const order = () => field('display_order','Display order','number',{integer:true});
 
 export const ENTITIES = {
+  exercises: {
+    table:'exercise_library',
+    permission:'exercises',
+    search:['name','slug','body_part','movement_pattern','training_objective','instructions'],
+    readFilter:(actor) => actor.role === 'Founder' || actor.role === 'Manager'
+      ? null
+      : { where:'is_active = ? AND publication_status = ?', parameters:[1,'published'] },
+    fields:[
+      field('name','Exercise name','text',{required:true,max:160}),
+      field('slug','Slug','slug',{required:true,max:180}),
+      field('body_part','Body part','text',{required:true,max:100}),
+      field('movement_pattern','Movement pattern','text',{required:true,max:100}),
+      field('training_objective','Training objective','text',{required:true,max:100}),
+      field('instructions','Exercise instructions','textarea',{required:true,max:5000}),
+      field('image_url','Demonstration image URL','url',{max:500}),
+      field('demo_video_url','Demonstration video URL','url',{max:500}),
+      order(),active(),status(),
+    ],
+  },
   services: {
     table:'services', permission:'services', search:['name','slug','short_description'],
     fields:[
@@ -110,4 +129,8 @@ export function getEntity(resource) {
 export function getEntityPermission(entity, action) {
   if (entity[`${action}Permission`] === null) return null;
   return entity[`${action}Permission`] || `${entity.permission}.${action}`;
+}
+
+export function getEntityReadFilter(entity, actor) {
+  return entity.readFilter?.(actor) || null;
 }

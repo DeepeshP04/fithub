@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { seedSystemData } from '../services/bootstrap.js';
+import { runMigrations } from '../services/migrations.js';
 dotenv.config();
 
 const schemaPath = fileURLToPath(new URL('../config/schema.sql', import.meta.url));
@@ -19,6 +20,7 @@ const connection = await mysql.createConnection({
 
 try {
   await connection.query(await readFile(schemaPath, 'utf8'));
+  await runMigrations(connection);
   await seedSystemData(connection);
   console.log('FITHUB schema and system roles initialized.');
 } finally {

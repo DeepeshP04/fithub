@@ -13,6 +13,9 @@ import usersRouter from './routes/admin-users.js';
 import permissionsRouter from './routes/permissions.js';
 import activityLogsRouter from './routes/activity-logs.js';
 import uploadsRouter from './routes/uploads.js';
+import staffRouter from './routes/staff.js';
+import clientsRouter from './routes/clients.js';
+import clientAssessmentsRouter from './routes/client-assessments.js';
 import { authenticate, csrfProtection } from './middleware/authenticate.js';
 import { asyncHandler, HttpError } from './utils/errors.js';
 
@@ -62,6 +65,9 @@ const protectedAdmin = express.Router();
 protectedAdmin.use(authenticate, csrfProtection);
 protectedAdmin.use('/dashboard', dashboardRouter);
 protectedAdmin.use('/settings', settingsRouter);
+protectedAdmin.use('/staff', staffRouter);
+protectedAdmin.use('/clients/:clientId/assessments', clientAssessmentsRouter);
+protectedAdmin.use('/clients', clientsRouter);
 protectedAdmin.use('/', adminContentRouter);
 app.use('/api/admin', protectedAdmin);
 
